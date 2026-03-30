@@ -1,418 +1,930 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Giovanni Bagolin - Senior AI Engineer</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-            display: ['Space Grotesk', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            brand: {
-              50: '#eef4ff',
-              100: '#dbeafe',
-              500: '#0052b3',
-              600: '#0047a0',
-              700: '#003d8c',
-              900: '#00205b',
-            }
-          }
-        },
-      },
-    }
-  </script>
-  <style>
-    body { background: #f8f9fc; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giovanni Bagolin — Senior AI Engineer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== RESET & BASE ===== */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8f9fc;
+            color: #1a1a2e;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* ===== SLIDE CONTAINER ===== */
+        .presentation {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .slide {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            opacity: 0;
+            transform: translateX(100px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+            pointer-events: none;
+            overflow-y: auto;
+            padding: 54px 60px 100px;
+        }
+        .slide.active {
+            opacity: 1;
+            transform: translateX(0);
+            pointer-events: all;
+        }
+        .slide.exit-left {
+            opacity: 0;
+            transform: translateX(-100px);
+        }
+        .slide.exit-right {
+            opacity: 0;
+            transform: translateX(100px);
+        }
+        .slide.enter-from-right {
+            opacity: 0;
+            transform: translateX(100px);
+        }
+        .slide.enter-from-left {
+            opacity: 0;
+            transform: translateX(-100px);
+        }
+
+        /* ===== TOP BAR ===== */
+        .top-bar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            z-index: 100;
+            background: rgba(248,249,252,0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid #e8ecf2;
+        }
+        .top-bar-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            color: #0f172a;
+        }
+        .top-bar-role {
+            font-size: 0.82rem;
+            color: #64748b;
+            font-weight: 400;
+        }
+        .top-bar-links {
+            display: flex;
+            gap: 16px;
+        }
+        .top-bar-links a {
+            font-size: 0.82rem;
+            color: #64748b;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .top-bar-links a:hover { color: #0052b3; }
+
+        /* ===== NAVIGATION ===== */
+        .nav-controls {
+            position: fixed;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            z-index: 100;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(12px);
+            padding: 8px 20px;
+            border-radius: 50px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+        }
+        .nav-btn {
+            width: 34px; height: 34px;
+            border-radius: 50%;
+            border: 2px solid #d0d5e0;
+            background: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s ease;
+            color: #4a5568;
+        }
+        .nav-btn:hover {
+            border-color: #0052b3;
+            color: #0052b3;
+            background: #eef4ff;
+        }
+        .nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+        .nav-btn svg { width: 16px; height: 16px; }
+        .slide-indicators {
+            display: flex;
+            gap: 8px;
+        }
+        .indicator {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            background: #d0d5e0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .indicator.active {
+            background: #0052b3;
+            width: 28px;
+            border-radius: 5px;
+        }
+
+        /* ===== SLIDE LABELS ===== */
+        .slide-label {
+            position: absolute;
+            top: 16px;
+            right: 40px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #94a3b8;
+        }
+
+        /* ===== KEYBOARD HINT ===== */
+        .keyboard-hint {
+            position: fixed;
+            bottom: 58px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.7rem;
+            color: #94a3b8;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            z-index: 100;
+        }
+        .key-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px; height: 22px;
+            border: 1px solid #d0d5e0;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            color: #64748b;
+            background: white;
+        }
+
+        /* ===== TYPOGRAPHY ===== */
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.8rem, 2.8vw, 2.6rem);
+            font-weight: 700;
+            color: #0f172a;
+            line-height: 1.15;
+            margin-bottom: 4px;
+        }
+        h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.6rem, 2.2vw, 2rem);
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+        .subtitle {
+            font-size: clamp(0.95rem, 1.1vw, 1.1rem);
+            color: #64748b;
+            font-weight: 400;
+            margin-bottom: 2vh;
+        }
+        .accent { color: #0052b3; }
+
+        /* ================================================ */
+        /*              SLIDE 1 — TIMELINE                  */
+        /* ================================================ */
+        .slide-1-content {
+            width: 100%;
+            max-width: 1100px;
+        }
+        .slide-1-header {
+            text-align: center;
+            margin-bottom: 2.5vh;
+        }
+        .timeline {
+            position: relative;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, #0052b3 0%, #60a5fa 100%);
+            transform: translateX(-50%);
+            border-radius: 3px;
+        }
+        .timeline-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 2vh;
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.5s ease;
+        }
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .timeline-item:nth-child(odd) { flex-direction: row; }
+        .timeline-item:nth-child(even) { flex-direction: row-reverse; }
+        .timeline-item .tl-content {
+            width: 45%;
+            background: white;
+            border-radius: 14px;
+            padding: 1.5vh 24px;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+            border: 1px solid #e8ecf2;
+            transition: all 0.3s ease;
+        }
+        .timeline-item .tl-content:hover {
+            box-shadow: 0 8px 32px rgba(0,82,179,0.1);
+            border-color: #bfdbfe;
+        }
+        .timeline-item:nth-child(odd) .tl-content { margin-right: auto; }
+        .timeline-item:nth-child(even) .tl-content { margin-left: auto; }
+        .tl-dot {
+            position: absolute;
+            left: 50%;
+            top: 30px;
+            width: 18px; height: 18px;
+            background: #0052b3;
+            border: 4px solid #f8f9fc;
+            border-radius: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            box-shadow: 0 0 0 4px rgba(0,82,179,0.15);
+        }
+        .tl-date {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #0052b3;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+        .tl-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 2px;
+        }
+        .tl-company {
+            font-size: 0.88rem;
+            color: #64748b;
+            margin-bottom: 4px;
+            font-style: italic;
+        }
+        .tl-desc {
+            font-size: 0.85rem;
+            color: #475569;
+            line-height: 1.5;
+        }
+        .tl-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-top: 6px;
+        }
+        .tl-tag {
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 20px;
+            background: #eef4ff;
+            color: #0052b3;
+            font-weight: 500;
+        }
+
+        /* ================================================ */
+        /*         SLIDE 2 — SKILLS & CERTIFICATIONS        */
+        /* ================================================ */
+        .slide-2-content {
+            width: 100%;
+            max-width: 1100px;
+        }
+        .slide-2-header {
+            text-align: center;
+            margin-bottom: 2vh;
+        }
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.2vh 16px;
+            margin-bottom: 2.5vh;
+        }
+        .skill-card {
+            background: white;
+            border-radius: 14px;
+            padding: 1.4vh 20px;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.04);
+            border: 1px solid #e8ecf2;
+            transition: all 0.35s ease;
+            opacity: 0;
+            transform: translateY(30px);
+            position: relative;
+            overflow: hidden;
+        }
+        .skill-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .skill-card:hover {
+            box-shadow: 0 8px 32px rgba(0,82,179,0.1);
+            border-color: #bfdbfe;
+            transform: translateY(-3px) !important;
+        }
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #0052b3, #60a5fa);
+            border-radius: 14px 14px 0 0;
+        }
+        .skill-card-icon {
+            font-size: 1.2rem;
+            margin-bottom: 0.5vh;
+        }
+        .skill-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 6px;
+        }
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+        .skill-tags span {
+            font-size: 0.72rem;
+            padding: 2px 8px;
+            border-radius: 20px;
+            background: #eef4ff;
+            color: #0052b3;
+            font-weight: 500;
+        }
+
+        /* Certifications row */
+        .certs-label {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 1.2vh;
+            text-align: center;
+        }
+        .certs-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+        .cert-card {
+            background: white;
+            border-radius: 14px;
+            padding: 1.4vh 16px;
+            text-align: center;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.04);
+            border: 1px solid #e8ecf2;
+            transition: all 0.35s ease;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        .cert-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .cert-card:hover {
+            box-shadow: 0 8px 32px rgba(0,82,179,0.1);
+            border-color: #bfdbfe;
+            transform: translateY(-3px) !important;
+        }
+        .cert-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px; height: 48px;
+            border-radius: 50%;
+            background: #0052b3;
+            color: white;
+            font-weight: 700;
+            font-size: 0.8rem;
+            margin-bottom: 0.6vh;
+        }
+        .cert-badge.in-progress {
+            background: #94a3b8;
+        }
+        .cert-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 2px;
+        }
+        .cert-card p {
+            font-size: 0.78rem;
+            color: #94a3b8;
+        }
+
+        /* ================================================ */
+        /*          SLIDE 3 — ABOUT & CONTACT               */
+        /* ================================================ */
+        .slide-3-content {
+            width: 100%;
+            max-width: 1000px;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .slide-3-header {
+            text-align: center;
+            margin-bottom: 2vh;
+        }
+        .about-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 2vh;
+            flex: 1;
+        }
+        .about-left {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.5s ease;
+        }
+        .about-left.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .about-text {
+            font-size: 0.88rem;
+            color: #475569;
+            line-height: 1.6;
+            margin-bottom: 1.5vh;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1vh 14px;
+            text-align: center;
+            border: 1px solid #e8ecf2;
+            transition: all 0.3s ease;
+        }
+        .stat-card:hover {
+            border-color: #bfdbfe;
+            box-shadow: 0 4px 16px rgba(0,82,179,0.08);
+        }
+        .stat-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #0052b3;
+        }
+        .stat-label {
+            font-size: 0.72rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        /* Languages */
+        .languages-col {
+            display: flex;
+            flex-direction: column;
+            gap: 1vh;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.5s ease 0.2s;
+        }
+        .languages-col.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .lang-card {
+            background: white;
+            border-radius: 14px;
+            padding: 1.2vh 20px;
+            border: 1px solid #e8ecf2;
+            transition: all 0.3s ease;
+        }
+        .lang-card:hover {
+            border-color: #bfdbfe;
+            box-shadow: 0 4px 16px rgba(0,82,179,0.08);
+        }
+        .lang-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 6px;
+        }
+        .lang-flag {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            background: #eef4ff;
+            color: #0052b3;
+            font-weight: 700;
+            font-size: 0.75rem;
+        }
+        .lang-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #0f172a;
+        }
+        .lang-level {
+            font-size: 0.78rem;
+            color: #64748b;
+        }
+        .lang-bar-bg {
+            width: 100%;
+            height: 6px;
+            background: #e8ecf2;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        .lang-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #0052b3, #60a5fa);
+            border-radius: 6px;
+            transition: width 0.8s ease;
+        }
+
+        /* Contact bar */
+        .contact-bar {
+            background: linear-gradient(135deg, #00205b 0%, #003380 60%, #0052b3 100%);
+            border-radius: 16px;
+            padding: 1.8vh 40px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease 0.4s;
+        }
+        .contact-bar.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .contact-item .contact-icon {
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .contact-item .contact-icon svg {
+            width: 16px; height: 16px;
+            stroke: white;
+            fill: none;
+            stroke-width: 2;
+        }
+        .contact-item a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: opacity 0.2s;
+        }
+        .contact-item a:hover { opacity: 0.8; }
+        .contact-item span {
+            font-size: 0.85rem;
+            color: #c7d9f0;
+        }
+    </style>
 </head>
-<body class="text-[#475569] font-sans antialiased leading-relaxed">
+<body>
 
-  <!-- Navbar -->
-  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-[#f8f9fc]/85 backdrop-blur-md border-b border-transparent transition-colors duration-300">
-    <div class="max-w-5xl mx-auto px-6 flex items-center justify-between h-16">
-      <a href="#hero" class="text-xl font-bold font-display text-[#0f172a]">GB</a>
-      <button id="nav-toggle" class="md:hidden flex flex-col gap-1.5 p-1" aria-label="Toggle navigation">
-        <span class="block w-6 h-0.5 bg-[#0f172a] transition-all"></span>
-        <span class="block w-6 h-0.5 bg-[#0f172a] transition-all"></span>
-        <span class="block w-6 h-0.5 bg-[#0f172a] transition-all"></span>
-      </button>
-      <ul id="nav-links" class="hidden md:flex gap-8">
-        <li><a href="#about" class="text-sm font-medium text-[#64748b] hover:text-brand-500 transition-colors">About</a></li>
-        <li><a href="#experience" class="text-sm font-medium text-[#64748b] hover:text-brand-500 transition-colors">Experience</a></li>
-        <li><a href="#skills" class="text-sm font-medium text-[#64748b] hover:text-brand-500 transition-colors">Skills</a></li>
-        <li><a href="#education" class="text-sm font-medium text-[#64748b] hover:text-brand-500 transition-colors">Education</a></li>
-        <li><a href="#certifications" class="text-sm font-medium text-[#64748b] hover:text-brand-500 transition-colors">Certifications</a></li>
-        <li><a href="#contact" class="text-sm font-medium text-[#64748b] hover:text-brand-500 transition-colors">Contact</a></li>
-      </ul>
-    </div>
-    <!-- Mobile menu -->
-    <div id="mobile-menu" class="hidden md:hidden bg-[#f8f9fc]/98 backdrop-blur-md border-b border-[#e8ecf2] px-6 pb-4">
-      <ul class="flex flex-col gap-4">
-        <li><a href="#about" class="text-sm font-medium text-[#64748b] hover:text-brand-500 transition-colors">About</a></li>
-        <li><a href="#experience" class="text-sm font-medium text-[#64748b] hover:text-brand-500 transition-colors">Experience</a></li>
-        <li><a href="#skills" class="text-sm font-medium text-[#64748b] hover:text-brand-500 transition-colors">Skills</a></li>
-        <li><a href="#education" class="text-sm font-medium text-[#64748b] hover:text-brand-500 transition-colors">Education</a></li>
-        <li><a href="#certifications" class="text-sm font-medium text-[#64748b] hover:text-brand-500 transition-colors">Certifications</a></li>
-        <li><a href="#contact" class="text-sm font-medium text-[#64748b] hover:text-brand-500 transition-colors">Contact</a></li>
-      </ul>
-    </div>
-  </nav>
-
-  <!-- Hero -->
-  <section id="hero" class="min-h-screen flex flex-col justify-center items-center pt-24 pb-16 px-6 relative">
-    <div class="max-w-5xl w-full flex flex-col-reverse md:flex-row items-center gap-12">
-      <div class="flex-1 text-center md:text-left">
-        <p class="text-sm font-medium text-brand-500 uppercase tracking-widest mb-2">Hello, I'm</p>
-        <h1 class="text-4xl md:text-6xl font-bold font-display text-[#0f172a] leading-tight tracking-tight mb-3">Giovanni Bagolin</h1>
-        <h2 class="text-lg md:text-xl font-medium text-[#64748b] mb-6">Senior AI Engineer & Platform Engineer</h2>
-        <p class="text-base text-[#64748b] max-w-xl mb-8 leading-relaxed md:mx-0 mx-auto">
-          Building AI applications and Agent Factories across multiple frameworks and languages.
-          Deploying, monitoring, and scaling production AI workloads with deep Cloud Infrastructure expertise.
-        </p>
-        <div class="flex gap-4 justify-center md:justify-start">
-          <a href="#contact" class="px-7 py-3.5 bg-brand-500 text-white text-sm font-semibold rounded-lg hover:bg-brand-600 transition-colors">Get in Touch</a>
-          <a href="#experience" class="px-7 py-3.5 border border-[#d0d5e0] text-[#0f172a] text-sm font-semibold rounded-lg hover:bg-brand-50 hover:border-brand-500 transition-colors">View My Work</a>
-        </div>
-      </div>
-      <div class="shrink-0">
-        <div class="w-52 h-52 md:w-72 md:h-72 rounded-full border-[3px] border-brand-500 flex items-center justify-center bg-white shadow-lg shadow-brand-500/10">
-          <span class="text-4xl md:text-6xl font-bold font-display text-brand-500">GB</span>
-        </div>
-      </div>
-    </div>
-    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
-      <div class="w-5 h-5 border-r-2 border-b-2 border-[#94a3b8] rotate-45"></div>
-    </div>
-  </section>
-
-  <!-- About -->
-  <section id="about" class="py-24 px-6">
-    <div class="max-w-5xl mx-auto">
-      <h2 class="text-3xl font-bold text-[#0f172a] font-display mb-1 tracking-tight">About Me</h2>
-      <div class="w-12 h-1 bg-gradient-to-r from-brand-500 to-blue-400 rounded-full mb-12"></div>
-      <div class="grid md:grid-cols-2 gap-12">
-        <div class="space-y-4">
-          <p class="text-[#64748b] leading-relaxed">
-            I'm a Senior AI Engineer based in Munich, Germany, with a strong background in building intelligent
-            systems that scale. My expertise spans from designing multi-agent AI architectures to deploying
-            robust cloud infrastructure on AWS and Azure.
-          </p>
-          <p class="text-[#64748b] leading-relaxed">
-            With a Master's degree in Computer Engineering for Robotics and Smart Industries (graduated Summa cum Laude),
-            I bring a solid foundation in AI, automation, and modern software engineering to every project.
-          </p>
-        </div>
-        <div class="grid grid-cols-2 gap-4">
-          <div class="border border-[#e8ecf2] rounded-2xl p-6 text-center hover:border-blue-300 hover:shadow-md hover:shadow-brand-500/5 transition-all bg-white">
-            <span class="block text-3xl font-bold text-brand-500 mb-1">3+</span>
-            <span class="text-xs text-[#64748b] font-medium">Years in AI Engineering</span>
-          </div>
-          <div class="border border-[#e8ecf2] rounded-2xl p-6 text-center hover:border-blue-300 hover:shadow-md hover:shadow-brand-500/5 transition-all bg-white">
-            <span class="block text-3xl font-bold text-brand-500 mb-1">4+</span>
-            <span class="text-xs text-[#64748b] font-medium">Years in Software</span>
-          </div>
-          <div class="border border-[#e8ecf2] rounded-2xl p-6 text-center hover:border-blue-300 hover:shadow-md hover:shadow-brand-500/5 transition-all bg-white">
-            <span class="block text-3xl font-bold text-brand-500 mb-1">3</span>
-            <span class="text-xs text-[#64748b] font-medium">AWS & MongoDB Certs</span>
-          </div>
-          <div class="border border-[#e8ecf2] rounded-2xl p-6 text-center hover:border-blue-300 hover:shadow-md hover:shadow-brand-500/5 transition-all bg-white">
-            <span class="block text-3xl font-bold text-brand-500 mb-1">3</span>
-            <span class="text-xs text-[#64748b] font-medium">Languages Spoken</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Experience -->
-  <section id="experience" class="py-24 px-6 bg-[#f1f5f9]">
-    <div class="max-w-5xl mx-auto">
-      <h2 class="text-3xl font-bold text-[#0f172a] font-display mb-1 tracking-tight">Professional Experience</h2>
-      <div class="w-12 h-1 bg-gradient-to-r from-brand-500 to-blue-400 rounded-full mb-12"></div>
-      <div class="relative pl-8 border-l-2 border-brand-500/30 space-y-12">
-        <!-- Role 1 -->
-        <div class="relative">
-          <div class="absolute -left-[25px] top-1.5 w-4 h-4 rounded-full bg-white border-[3px] border-brand-500 shadow-sm shadow-brand-500/20"></div>
-          <div class="border border-[#e8ecf2] rounded-2xl p-8 bg-white hover:shadow-md hover:shadow-brand-500/5 hover:border-blue-300 transition-all">
-            <div class="flex flex-col md:flex-row md:justify-between md:items-start gap-2 mb-5">
-              <div>
-                <h3 class="text-lg font-semibold text-[#0f172a] font-display">Senior AI Engineer & Platform Engineer</h3>
-                <p class="text-sm font-medium text-[#64748b] mt-1">Riverland Reply GmbH</p>
-              </div>
-              <div class="md:text-right shrink-0">
-                <span class="block text-sm font-semibold text-brand-500">June 2023 &ndash; Present</span>
-                <span class="block text-xs text-[#94a3b8] mt-0.5">Munich, Germany</span>
-              </div>
-            </div>
-            <ul class="space-y-3">
-              <li class="flex gap-3 text-sm text-[#64748b] leading-relaxed">
-                <span class="mt-2 w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0"></span>
-                Led a team of AI engineers to design and build an Agent Factory architecture, structured across four core planes: Data, Agent, Control, and Monitoring, incorporating policy management, guardrails, data connectors, an AI gateway, and an agent registry.
-              </li>
-              <li class="flex gap-3 text-sm text-[#64748b] leading-relaxed">
-                <span class="mt-2 w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0"></span>
-                Led AI and Infrastructure Engineers to create a multi-Agent AI Application to improve Agile process productivity.
-              </li>
-              <li class="flex gap-3 text-sm text-[#64748b] leading-relaxed">
-                <span class="mt-2 w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0"></span>
-                Contributed to scalable Cloud Architecture (serverless and Kubernetes-based) on AWS and Azure for automotive, high-tech, and finance clients, supporting millions of users.
-              </li>
-              <li class="flex gap-3 text-sm text-[#64748b] leading-relaxed">
-                <span class="mt-2 w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0"></span>
-                Established standardized cloud, IaC, CI/CD, and observability practices (Terraform, GitHub Actions, ArgoCD, Grafana stack), improving deployment reliability and operational efficiency.
-              </li>
-              <li class="flex gap-3 text-sm text-[#64748b] leading-relaxed">
-                <span class="mt-2 w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0"></span>
-                Developed business-critical platforms from greenfield: high-volume communication systems and enterprise AI platforms, ensuring security, compliance, and scalability.
-              </li>
-            </ul>
-          </div>
-        </div>
-        <!-- Role 2 -->
-        <div class="relative">
-          <div class="absolute -left-[25px] top-1.5 w-4 h-4 rounded-full bg-white border-[3px] border-brand-500 shadow-sm shadow-brand-500/20"></div>
-          <div class="border border-[#e8ecf2] rounded-2xl p-8 bg-white hover:shadow-md hover:shadow-brand-500/5 hover:border-blue-300 transition-all">
-            <div class="flex flex-col md:flex-row md:justify-between md:items-start gap-2 mb-5">
-              <div>
-                <h3 class="text-lg font-semibold text-[#0f172a] font-display">Software Engineer</h3>
-                <p class="text-sm font-medium text-[#64748b] mt-1">Technology Reply</p>
-              </div>
-              <div class="md:text-right shrink-0">
-                <span class="block text-sm font-semibold text-brand-500">November 2021 &ndash; May 2023</span>
-                <span class="block text-xs text-[#94a3b8] mt-0.5">Verona, Italy</span>
-              </div>
-            </div>
-            <ul class="space-y-3">
-              <li class="flex gap-3 text-sm text-[#64748b] leading-relaxed">
-                <span class="mt-2 w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0"></span>
-                Led a team of three Software Engineers to migrate a legacy home banking application to a modern microservice architecture using Java 17, Spring Boot, and Angular.
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Skills -->
-  <section id="skills" class="py-24 px-6">
-    <div class="max-w-5xl mx-auto">
-      <h2 class="text-3xl font-bold text-[#0f172a] font-display mb-1 tracking-tight">Skills & Technologies</h2>
-      <div class="w-12 h-1 bg-gradient-to-r from-brand-500 to-blue-400 rounded-full mb-12"></div>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        <div class="border border-[#e8ecf2] rounded-2xl p-7 hover:border-blue-300 hover:shadow-md hover:shadow-brand-500/5 transition-all bg-white">
-          <div class="w-10 h-10 text-brand-500 mb-4">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          </div>
-          <h3 class="text-base font-semibold text-[#0f172a] font-display mb-3">AI Development</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">LangGraph</span>
-            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">LlamaIndex</span>
-            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">ChromaDB</span>
-            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">AWS Bedrock</span>
-            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">AWS Agent Core</span>
-          </div>
-        </div>
-        <div class="border border-[#e8ecf2] rounded-2xl p-7 hover:border-blue-300 hover:shadow-md hover:shadow-brand-500/5 transition-all bg-white">
-          <div class="w-10 h-10 text-brand-500 mb-4">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-          </div>
-          <h3 class="text-base font-semibold text-[#0f172a] font-display mb-3">Cloud Platforms</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">AWS</span>
-            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">Azure</span>
-            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">Terraform</span>
-            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">OpenTofu</span>
-            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">Spacelift</span>
-          </div>
-        </div>
-        <div class="border border-[#e8ecf2] rounded-2xl p-7 hover:border-blue-300 hover:shadow-md hover:shadow-brand-500/5 transition-all bg-white">
-          <div class="w-10 h-10 text-brand-500 mb-4">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-          </div>
-          <h3 class="text-base font-semibold text-[#0f172a] font-display mb-3">Programming</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">Python</span>
-            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">Java</span>
-            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">TypeScript</span>
-            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">Bash</span>
-          </div>
-        </div>
-        <div class="border border-[#e8ecf2] rounded-2xl p-7 hover:border-blue-300 hover:shadow-md hover:shadow-brand-500/5 transition-all bg-white">
-          <div class="w-10 h-10 text-brand-500 mb-4">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
-          </div>
-          <h3 class="text-base font-semibold text-[#0f172a] font-display mb-3">Frameworks</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">Spring Boot</span>
-            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">Angular</span>
-            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">FastAPI</span>
-          </div>
-        </div>
-        <div class="border border-[#e8ecf2] rounded-2xl p-7 hover:border-blue-300 hover:shadow-md hover:shadow-brand-500/5 transition-all bg-white">
-          <div class="w-10 h-10 text-brand-500 mb-4">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-          </div>
-          <h3 class="text-base font-semibold text-[#0f172a] font-display mb-3">DevOps & Infrastructure</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">Docker</span>
-            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">Kubernetes</span>
-            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">GitHub Actions</span>
-            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">ArgoCD</span>
-            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">Prometheus</span>
-            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">Grafana</span>
-          </div>
-        </div>
-        <div class="border border-[#e8ecf2] rounded-2xl p-7 hover:border-blue-300 hover:shadow-md hover:shadow-brand-500/5 transition-all bg-white">
-          <div class="w-10 h-10 text-brand-500 mb-4">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
-          </div>
-          <h3 class="text-base font-semibold text-[#0f172a] font-display mb-3">Databases</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">PostgreSQL</span>
-            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">MongoDB</span>
-            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">Redis</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Education -->
-  <section id="education" class="py-24 px-6 bg-[#f1f5f9]">
-    <div class="max-w-5xl mx-auto">
-      <h2 class="text-3xl font-bold text-[#0f172a] font-display mb-1 tracking-tight">Education</h2>
-      <div class="w-12 h-1 bg-gradient-to-r from-brand-500 to-blue-400 rounded-full mb-12"></div>
-      <div class="flex flex-col md:flex-row gap-8 border border-[#e8ecf2] rounded-2xl p-10 bg-white">
-        <div class="w-14 h-14 text-brand-500 shrink-0">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.1 2.7 2 6 2s6-.9 6-2v-5"/></svg>
-        </div>
+    <!-- Top Bar -->
+    <div class="top-bar">
         <div>
-          <h3 class="text-lg font-semibold text-[#0f172a] font-display mb-1">Master in Computer Engineering for Robotics and Smart Industries</h3>
-          <p class="text-sm font-medium text-[#64748b] mb-2">University of Verona</p>
-          <p class="flex gap-6 text-sm text-[#94a3b8] mb-3">
-            <span>Verona, Italy</span>
-            <span>October 2021</span>
-          </p>
-          <span class="inline-block bg-brand-500 text-white text-xs font-semibold px-3.5 py-1 rounded-full mb-2">110/110 Summa cum Laude</span>
-          <p class="text-sm text-[#64748b]">Specialization in Artificial Intelligence and Automation</p>
+            <span class="top-bar-name">Giovanni Bagolin</span>
+            <span class="top-bar-role"> &mdash; Senior AI Engineer</span>
         </div>
-      </div>
+        <div class="top-bar-links">
+            <a href="mailto:giovannibagolin@outlook.it">giovannibagolin@outlook.it</a>
+            <a href="https://www.linkedin.com/in/gbagolin/" target="_blank">LinkedIn</a>
+        </div>
     </div>
-  </section>
 
-  <!-- Certifications -->
-  <section id="certifications" class="py-24 px-6">
-    <div class="max-w-5xl mx-auto">
-      <h2 class="text-3xl font-bold text-[#0f172a] font-display mb-1 tracking-tight">Certifications</h2>
-      <div class="w-12 h-1 bg-gradient-to-r from-brand-500 to-blue-400 rounded-full mb-12"></div>
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
-        <div class="border border-[#e8ecf2] rounded-2xl p-7 text-center hover:border-blue-300 hover:shadow-md hover:shadow-brand-500/5 transition-all bg-white">
-          <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-brand-500 text-white font-bold text-sm mb-4">AWS</div>
-          <h3 class="text-sm font-semibold text-[#0f172a] mb-1">Solutions Architect</h3>
-          <p class="text-xs text-[#94a3b8]">Associate</p>
+    <!-- Presentation -->
+    <div class="presentation">
+
+        <!-- ======================================= -->
+        <!--         SLIDE 1 — ABOUT & CONTACT       -->
+        <!-- ======================================= -->
+        <div class="slide slide-3 active" data-slide="0">
+            <span class="slide-label">01 / 03 &mdash; About & Contact</span>
+            <div class="slide-3-content">
+                <div class="slide-3-header">
+                    <h1>About <span class="accent">Me</span></h1>
+                    <p class="subtitle">Senior AI Engineer based in Munich, Germany</p>
+                </div>
+                <div class="about-layout">
+                    <div class="about-left">
+                        <p class="about-text">I'm a Senior AI Engineer with a strong background in building intelligent systems that scale. My expertise spans from designing multi-agent AI architectures to deploying robust cloud infrastructure on AWS and Azure.</p>
+                        <p class="about-text">With a Master's degree in Computer Engineering for Robotics and Smart Industries (graduated Summa cum Laude), I bring a solid foundation in AI, automation, and modern software engineering to every project.</p>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-number">3+</div>
+                                <div class="stat-label">Years in AI Engineering</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number">4+</div>
+                                <div class="stat-label">Years in Software</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number">3</div>
+                                <div class="stat-label">Cloud & DB Certs</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number">3</div>
+                                <div class="stat-label">Languages Spoken</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="languages-col">
+                        <div class="lang-card">
+                            <div class="lang-header">
+                                <span class="lang-flag">IT</span>
+                                <div>
+                                    <div class="lang-name">Italian</div>
+                                    <div class="lang-level">Native Speaker</div>
+                                </div>
+                            </div>
+                            <div class="lang-bar-bg"><div class="lang-bar" style="width: 100%"></div></div>
+                        </div>
+                        <div class="lang-card">
+                            <div class="lang-header">
+                                <span class="lang-flag">EN</span>
+                                <div>
+                                    <div class="lang-name">English</div>
+                                    <div class="lang-level">C1 &mdash; Advanced</div>
+                                </div>
+                            </div>
+                            <div class="lang-bar-bg"><div class="lang-bar" style="width: 85%"></div></div>
+                        </div>
+                        <div class="lang-card">
+                            <div class="lang-header">
+                                <span class="lang-flag">DE</span>
+                                <div>
+                                    <div class="lang-name">German</div>
+                                    <div class="lang-level">B2 &mdash; Upper Intermediate</div>
+                                </div>
+                            </div>
+                            <div class="lang-bar-bg"><div class="lang-bar" style="width: 70%"></div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-bar">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        </div>
+                        <a href="mailto:giovannibagolin@outlook.it">giovannibagolin@outlook.it</a>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                        </div>
+                        <a href="https://www.linkedin.com/in/gbagolin/" target="_blank">linkedin.com/in/gbagolin</a>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        </div>
+                        <span>Munich, Germany</span>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="border border-[#e8ecf2] rounded-2xl p-7 text-center hover:border-blue-300 hover:shadow-md hover:shadow-brand-500/5 transition-all bg-white">
-          <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-brand-500 text-white font-bold text-sm mb-4">AWS</div>
-          <h3 class="text-sm font-semibold text-[#0f172a] mb-1">Developer</h3>
-          <p class="text-xs text-[#94a3b8]">Associate</p>
+
+        <!-- ======================================= -->
+        <!--           SLIDE 2 — TIMELINE            -->
+        <!-- ======================================= -->
+        <div class="slide slide-1" data-slide="1">
+            <span class="slide-label">02 / 03 &mdash; My Journey</span>
+            <div class="slide-1-content">
+                <div class="slide-1-header">
+                    <h1>My <span class="accent">Journey</span></h1>
+                    <p class="subtitle">From academic research in AI to building production-grade intelligent systems</p>
+                </div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="tl-content">
+                            <div class="tl-date">October 2021</div>
+                            <div class="tl-title">Master's in Computer Engineering</div>
+                            <div class="tl-company">University of Verona &bull; Verona, Italy</div>
+                            <div class="tl-desc">Graduated <strong>110/110 Summa cum Laude</strong> in Computer Engineering for Robotics and Smart Industries, with a specialization in <strong>Artificial Intelligence and Automation</strong>.</div>
+                            <div class="tl-tags">
+                                <span class="tl-tag">AI & Automation</span>
+                                <span class="tl-tag">Robotics</span>
+                                <span class="tl-tag">Summa cum Laude</span>
+                            </div>
+                        </div>
+                        <div class="tl-dot"></div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="tl-content">
+                            <div class="tl-date">November 2021 &mdash; May 2023</div>
+                            <div class="tl-title">Software Engineer</div>
+                            <div class="tl-company">Technology Reply &bull; Verona, Italy</div>
+                            <div class="tl-desc">Led a team of three engineers to migrate a legacy home banking application to a modern microservice architecture. Built strong foundations in enterprise-grade software design and team leadership.</div>
+                            <div class="tl-tags">
+                                <span class="tl-tag">Java 17</span>
+                                <span class="tl-tag">Spring Boot</span>
+                                <span class="tl-tag">Angular</span>
+                                <span class="tl-tag">Microservices</span>
+                            </div>
+                        </div>
+                        <div class="tl-dot"></div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="tl-content">
+                            <div class="tl-date">June 2023 &mdash; Present</div>
+                            <div class="tl-title">Senior AI Engineer & Platform Engineer</div>
+                            <div class="tl-company">Riverland Reply GmbH &bull; M&uuml;nchen, Germany</div>
+                            <div class="tl-desc">Leading AI engineering teams to architect and deliver <strong>Agent Factory platforms</strong>, multi-agent AI applications, and scalable cloud infrastructure for automotive, high-tech, and finance clients.</div>
+                            <div class="tl-tags">
+                                <span class="tl-tag">AI Agents</span>
+                                <span class="tl-tag">LangGraph</span>
+                                <span class="tl-tag">AWS & Azure</span>
+                                <span class="tl-tag">Kubernetes</span>
+                                <span class="tl-tag">Terraform</span>
+                            </div>
+                        </div>
+                        <div class="tl-dot"></div>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="border border-[#e8ecf2] rounded-2xl p-7 text-center hover:border-blue-300 hover:shadow-md hover:shadow-brand-500/5 transition-all bg-white">
-          <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-brand-500 text-white font-bold text-sm mb-4">MDB</div>
-          <h3 class="text-sm font-semibold text-[#0f172a] mb-1">MongoDB</h3>
-          <p class="text-xs text-[#94a3b8]">Solution Architect</p>
+
+        <!-- ======================================= -->
+        <!--      SLIDE 3 — SKILLS & CERTIFICATIONS  -->
+        <!-- ======================================= -->
+        <div class="slide slide-2" data-slide="2">
+            <span class="slide-label">03 / 03 &mdash; Skills</span>
+            <div class="slide-2-content">
+                <div class="slide-2-header">
+                    <h1>Skills & <span class="accent">Technologies</span></h1>
+                    <p class="subtitle">Production-grade tools and platforms I work with daily</p>
+                </div>
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <div class="skill-card-icon">&#x1F9E0;</div>
+                        <h3>AI Development</h3>
+                        <div class="skill-tags">
+                            <span>LangGraph</span>
+                            <span>LlamaIndex</span>
+                            <span>ChromaDB</span>
+                            <span>AWS Bedrock</span>
+                            <span>AWS Agent Core</span>
+                        </div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-card-icon">&#x2601;&#xFE0F;</div>
+                        <h3>Cloud Platforms</h3>
+                        <div class="skill-tags">
+                            <span>AWS</span>
+                            <span>Azure</span>
+                            <span>Terraform</span>
+                            <span>OpenTofu</span>
+                            <span>Spacelift</span>
+                        </div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-card-icon">&#x1F4BB;</div>
+                        <h3>Programming</h3>
+                        <div class="skill-tags">
+                            <span>Python</span>
+                            <span>Java</span>
+                            <span>TypeScript</span>
+                            <span>Bash</span>
+                        </div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-card-icon">&#x1F3D7;&#xFE0F;</div>
+                        <h3>Frameworks</h3>
+                        <div class="skill-tags">
+                            <span>Spring Boot</span>
+                            <span>Angular</span>
+                            <span>FastAPI</span>
+                        </div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-card-icon">&#x2699;&#xFE0F;</div>
+                        <h3>DevOps & Infrastructure</h3>
+                        <div class="skill-tags">
+                            <span>Docker</span>
+                            <span>Kubernetes</span>
+                            <span>GitHub Actions</span>
+                            <span>ArgoCD</span>
+                            <span>Prometheus</span>
+                            <span>Grafana</span>
+                        </div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-card-icon">&#x1F5C4;&#xFE0F;</div>
+                        <h3>Databases</h3>
+                        <div class="skill-tags">
+                            <span>PostgreSQL</span>
+                            <span>MongoDB</span>
+                            <span>Redis</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="certs-label">Certifications</div>
+                <div class="certs-grid">
+                    <div class="cert-card">
+                        <div class="cert-badge">AWS</div>
+                        <h3>Solutions Architect</h3>
+                        <p>Associate</p>
+                    </div>
+                    <div class="cert-card">
+                        <div class="cert-badge">AWS</div>
+                        <h3>Developer</h3>
+                        <p>Associate</p>
+                    </div>
+                    <div class="cert-card">
+                        <div class="cert-badge">MDB</div>
+                        <h3>MongoDB</h3>
+                        <p>Solution Architect</p>
+                    </div>
+                    <div class="cert-card">
+                        <div class="cert-badge in-progress">CKA</div>
+                        <h3>Kubernetes Admin</h3>
+                        <p>In Progress</p>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="border border-[#e8ecf2] rounded-2xl p-7 text-center hover:border-blue-300 hover:shadow-md hover:shadow-brand-500/5 transition-all bg-white">
-          <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-[#94a3b8] text-white font-bold text-sm mb-4">CKA</div>
-          <h3 class="text-sm font-semibold text-[#0f172a] mb-1">Kubernetes Administrator</h3>
-          <p class="text-xs text-[#94a3b8]">In Progress</p>
-        </div>
-      </div>
+
     </div>
-  </section>
 
-  <!-- Languages -->
-  <section id="languages" class="py-24 px-6 bg-[#f1f5f9]">
-    <div class="max-w-5xl mx-auto">
-      <h2 class="text-3xl font-bold text-[#0f172a] font-display mb-1 tracking-tight">Languages</h2>
-      <div class="w-12 h-1 bg-gradient-to-r from-brand-500 to-blue-400 rounded-full mb-12"></div>
-      <div class="grid sm:grid-cols-3 gap-6">
-        <div class="border border-[#e8ecf2] rounded-2xl p-7 text-center bg-white hover:border-blue-300 hover:shadow-md hover:shadow-brand-500/5 transition-all">
-          <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-brand-50 text-brand-500 font-bold text-sm mb-3">IT</span>
-          <h3 class="text-base font-semibold text-[#0f172a] mb-1">Italian</h3>
-          <p class="text-xs text-[#94a3b8] mb-4">Native Speaker</p>
-          <div class="w-full h-1.5 bg-[#e8ecf2] rounded-full overflow-hidden">
-            <div class="h-full bg-brand-500 rounded-full" style="width: 100%"></div>
-          </div>
+    <!-- Navigation -->
+    <div class="nav-controls">
+        <button class="nav-btn" id="prevBtn" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <div class="slide-indicators">
+            <div class="indicator active" data-slide="0"></div>
+            <div class="indicator" data-slide="1"></div>
+            <div class="indicator" data-slide="2"></div>
         </div>
-        <div class="border border-[#e8ecf2] rounded-2xl p-7 text-center bg-white hover:border-blue-300 hover:shadow-md hover:shadow-brand-500/5 transition-all">
-          <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-brand-50 text-brand-500 font-bold text-sm mb-3">EN</span>
-          <h3 class="text-base font-semibold text-[#0f172a] mb-1">English</h3>
-          <p class="text-xs text-[#94a3b8] mb-4">C1 - Advanced</p>
-          <div class="w-full h-1.5 bg-[#e8ecf2] rounded-full overflow-hidden">
-            <div class="h-full bg-brand-500 rounded-full" style="width: 85%"></div>
-          </div>
-        </div>
-        <div class="border border-[#e8ecf2] rounded-2xl p-7 text-center bg-white hover:border-blue-300 hover:shadow-md hover:shadow-brand-500/5 transition-all">
-          <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-brand-50 text-brand-500 font-bold text-sm mb-3">DE</span>
-          <h3 class="text-base font-semibold text-[#0f172a] mb-1">German</h3>
-          <p class="text-xs text-[#94a3b8] mb-4">B2 - Upper Intermediate</p>
-          <div class="w-full h-1.5 bg-[#e8ecf2] rounded-full overflow-hidden">
-            <div class="h-full bg-brand-500 rounded-full" style="width: 70%"></div>
-          </div>
-        </div>
-      </div>
+        <button class="nav-btn" id="nextBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
     </div>
-  </section>
 
-  <!-- Contact -->
-  <section id="contact" class="py-24 px-6">
-    <div class="max-w-5xl mx-auto">
-      <h2 class="text-3xl font-bold text-[#0f172a] font-display mb-1 tracking-tight">Get in Touch</h2>
-      <div class="w-12 h-1 bg-gradient-to-r from-brand-500 to-blue-400 rounded-full mb-4"></div>
-      <p class="text-[#64748b] mb-10">Interested in working together? Feel free to reach out.</p>
-      <div class="grid sm:grid-cols-3 gap-6">
-        <a href="mailto:giovannibagolin@outlook.it" class="block border border-[#e8ecf2] rounded-2xl p-8 text-center hover:border-blue-300 hover:shadow-md hover:shadow-brand-500/5 transition-all bg-white">
-          <div class="w-10 h-10 mx-auto mb-4 text-brand-500">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          </div>
-          <h3 class="text-base font-semibold text-[#0f172a] mb-1">Email</h3>
-          <p class="text-sm text-[#94a3b8]">giovannibagolin@outlook.it</p>
-        </a>
-        <a href="https://www.linkedin.com/in/gbagolin/" target="_blank" rel="noopener" class="block border border-[#e8ecf2] rounded-2xl p-8 text-center hover:border-blue-300 hover:shadow-md hover:shadow-brand-500/5 transition-all bg-white">
-          <div class="w-10 h-10 mx-auto mb-4 text-brand-500">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-          </div>
-          <h3 class="text-base font-semibold text-[#0f172a] mb-1">LinkedIn</h3>
-          <p class="text-sm text-[#94a3b8]">linkedin.com/in/gbagolin</p>
-        </a>
-        <div class="border border-[#e8ecf2] rounded-2xl p-8 text-center hover:border-blue-300 hover:shadow-md hover:shadow-brand-500/5 transition-all bg-white">
-          <div class="w-10 h-10 mx-auto mb-4 text-brand-500">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          </div>
-          <h3 class="text-base font-semibold text-[#0f172a] mb-1">Location</h3>
-          <p class="text-sm text-[#94a3b8]">Munich, Germany</p>
-        </div>
-      </div>
+    <div class="keyboard-hint">
+        <span class="key-icon">&larr;</span>
+        <span class="key-icon">&rarr;</span>
+        Use arrow keys to navigate
     </div>
-  </section>
 
-  <!-- Footer -->
-  <footer class="bg-[#0f172a] text-[#94a3b8] py-6 text-center text-sm">
-    <div class="max-w-5xl mx-auto px-6">
-      <p>&copy; 2026 Giovanni Bagolin. All rights reserved.</p>
-    </div>
-  </footer>
-
-  <script src="script.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>

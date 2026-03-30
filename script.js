@@ -1,41 +1,114 @@
-// Navbar scroll effect
-const navbar = document.getElementById('navbar');
-window.addEventListener('scroll', () => {
-  if (window.scrollY > 20) {
-    navbar.classList.add('border-neutral-200');
-    navbar.classList.remove('border-transparent');
-  } else {
-    navbar.classList.remove('border-neutral-200');
-    navbar.classList.add('border-transparent');
-  }
+let currentSlide = 0;
+let isAnimating = false;
+const totalSlides = 3;
+const slides = document.querySelectorAll('.slide');
+const indicators = document.querySelectorAll('.indicator');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+
+function clearSlideClasses(slide) {
+    slide.classList.remove('active', 'exit-left', 'exit-right', 'enter-from-right', 'enter-from-left');
+}
+
+function goToSlide(index) {
+    if (index < 0 || index >= totalSlides || index === currentSlide || isAnimating) return;
+    isAnimating = true;
+
+    const goingForward = index > currentSlide;
+    const outSlide = slides[currentSlide];
+    const inSlide = slides[index];
+
+    // Reset scroll on the incoming slide
+    inSlide.scrollTop = 0;
+
+    // Position incoming slide off-screen (no transition yet)
+    clearSlideClasses(inSlide);
+    inSlide.style.transition = 'none';
+    inSlide.classList.add(goingForward ? 'enter-from-right' : 'enter-from-left');
+
+    // Force reflow so the off-screen position is painted before transition starts
+    inSlide.getBoundingClientRect();
+
+    // Re-enable transitions
+    inSlide.style.transition = '';
+
+    // Animate out the current slide
+    outSlide.classList.remove('active');
+    outSlide.classList.add(goingForward ? 'exit-left' : 'exit-right');
+
+    // Animate in the new slide
+    inSlide.classList.remove('enter-from-right', 'enter-from-left');
+    inSlide.classList.add('active');
+
+    // Update indicators
+    indicators[currentSlide].classList.remove('active');
+    indicators[index].classList.add('active');
+
+    currentSlide = index;
+
+    // Update buttons
+    prevBtn.disabled = currentSlide === 0;
+    nextBtn.disabled = currentSlide === totalSlides - 1;
+
+    // Trigger content animations for the incoming slide
+    animateSlideContent(index);
+
+    // Unlock after transition
+    setTimeout(() => { isAnimating = false; }, 650);
+}
+
+function navigate(dir) {
+    goToSlide(currentSlide + dir);
+}
+
+// Button click handlers
+prevBtn.addEventListener('click', () => navigate(-1));
+nextBtn.addEventListener('click', () => navigate(1));
+
+// Indicator click handlers
+indicators.forEach((ind) => {
+    ind.addEventListener('click', () => {
+        goToSlide(parseInt(ind.dataset.slide));
+    });
 });
 
-// Mobile nav toggle
-const navToggle = document.getElementById('nav-toggle');
-const mobileMenu = document.getElementById('mobile-menu');
-
-navToggle.addEventListener('click', () => {
-  mobileMenu.classList.toggle('hidden');
+// Keyboard navigation
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') navigate(1);
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') navigate(-1);
 });
 
-// Close mobile nav on link click
-mobileMenu.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
-    mobileMenu.classList.add('hidden');
-  });
-});
+// Animate content on slide enter
+function animateSlideContent(slideIndex) {
+    const slide = slides[slideIndex];
 
-// Scroll-based fade-in animations
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.remove('opacity-0', 'translate-y-6');
-      entry.target.classList.add('opacity-100', 'translate-y-0');
+    if (slideIndex === 0) {
+        const left = slide.querySelector('.about-left');
+        const langs = slide.querySelector('.languages-col');
+        const contact = slide.querySelector('.contact-bar');
+        setTimeout(() => left.classList.add('visible'), 200);
+        setTimeout(() => langs.classList.add('visible'), 400);
+        setTimeout(() => contact.classList.add('visible'), 600);
     }
-  });
-}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
 
-document.querySelectorAll('#about > div > .grid > div, #experience .relative > .border, #skills .grid > div, #certifications .grid > div, #languages .grid > div, #contact .grid > a, #contact .grid > div, #education .border').forEach(el => {
-  el.classList.add('opacity-0', 'translate-y-6', 'transition-all', 'duration-700', 'ease-out');
-  observer.observe(el);
-});
+    if (slideIndex === 1) {
+        const items = slide.querySelectorAll('.timeline-item');
+        items.forEach((item, i) => {
+            setTimeout(() => item.classList.add('visible'), 200 + i * 200);
+        });
+    }
+
+    if (slideIndex === 2) {
+        const cards = slide.querySelectorAll('.skill-card');
+        cards.forEach((card, i) => {
+            setTimeout(() => card.classList.add('visible'), 200 + i * 100);
+        });
+        const certs = slide.querySelectorAll('.cert-card');
+        certs.forEach((cert, i) => {
+            setTimeout(() => cert.classList.add('visible'), 200 + cards.length * 100 + i * 100);
+        });
+    }
+}
+
+// Initial animation for slide 1
+setTimeout(() => animateSlideContent(0), 300);
