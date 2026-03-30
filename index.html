@@ -7,48 +7,62 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
             sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Space Grotesk', 'system-ui', 'sans-serif'],
           },
+          colors: {
+            brand: {
+              50: '#eef4ff',
+              100: '#dbeafe',
+              500: '#0052b3',
+              600: '#0047a0',
+              700: '#003d8c',
+              900: '#00205b',
+            }
+          }
         },
       },
     }
   </script>
+  <style>
+    body { background: #f8f9fc; }
+  </style>
 </head>
-<body class="bg-white text-neutral-900 font-sans antialiased leading-relaxed">
+<body class="text-[#475569] font-sans antialiased leading-relaxed">
 
   <!-- Navbar -->
-  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/85 backdrop-blur-md border-b border-transparent transition-colors duration-300">
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-[#f8f9fc]/85 backdrop-blur-md border-b border-transparent transition-colors duration-300">
     <div class="max-w-5xl mx-auto px-6 flex items-center justify-between h-16">
-      <a href="#hero" class="text-xl font-bold text-neutral-900">GB</a>
+      <a href="#hero" class="text-xl font-bold font-display text-[#0f172a]">GB</a>
       <button id="nav-toggle" class="md:hidden flex flex-col gap-1.5 p-1" aria-label="Toggle navigation">
-        <span class="block w-6 h-0.5 bg-neutral-900 transition-all"></span>
-        <span class="block w-6 h-0.5 bg-neutral-900 transition-all"></span>
-        <span class="block w-6 h-0.5 bg-neutral-900 transition-all"></span>
+        <span class="block w-6 h-0.5 bg-[#0f172a] transition-all"></span>
+        <span class="block w-6 h-0.5 bg-[#0f172a] transition-all"></span>
+        <span class="block w-6 h-0.5 bg-[#0f172a] transition-all"></span>
       </button>
       <ul id="nav-links" class="hidden md:flex gap-8">
-        <li><a href="#about" class="text-sm font-medium text-neutral-500 hover:text-neutral-900 transition-colors">About</a></li>
-        <li><a href="#experience" class="text-sm font-medium text-neutral-500 hover:text-neutral-900 transition-colors">Experience</a></li>
-        <li><a href="#skills" class="text-sm font-medium text-neutral-500 hover:text-neutral-900 transition-colors">Skills</a></li>
-        <li><a href="#education" class="text-sm font-medium text-neutral-500 hover:text-neutral-900 transition-colors">Education</a></li>
-        <li><a href="#certifications" class="text-sm font-medium text-neutral-500 hover:text-neutral-900 transition-colors">Certifications</a></li>
-        <li><a href="#contact" class="text-sm font-medium text-neutral-500 hover:text-neutral-900 transition-colors">Contact</a></li>
+        <li><a href="#about" class="text-sm font-medium text-[#64748b] hover:text-brand-500 transition-colors">About</a></li>
+        <li><a href="#experience" class="text-sm font-medium text-[#64748b] hover:text-brand-500 transition-colors">Experience</a></li>
+        <li><a href="#skills" class="text-sm font-medium text-[#64748b] hover:text-brand-500 transition-colors">Skills</a></li>
+        <li><a href="#education" class="text-sm font-medium text-[#64748b] hover:text-brand-500 transition-colors">Education</a></li>
+        <li><a href="#certifications" class="text-sm font-medium text-[#64748b] hover:text-brand-500 transition-colors">Certifications</a></li>
+        <li><a href="#contact" class="text-sm font-medium text-[#64748b] hover:text-brand-500 transition-colors">Contact</a></li>
       </ul>
     </div>
     <!-- Mobile menu -->
-    <div id="mobile-menu" class="hidden md:hidden bg-white/98 backdrop-blur-md border-b border-neutral-200 px-6 pb-4">
+    <div id="mobile-menu" class="hidden md:hidden bg-[#f8f9fc]/98 backdrop-blur-md border-b border-[#e8ecf2] px-6 pb-4">
       <ul class="flex flex-col gap-4">
-        <li><a href="#about" class="text-sm font-medium text-neutral-500 hover:text-neutral-900 transition-colors">About</a></li>
-        <li><a href="#experience" class="text-sm font-medium text-neutral-500 hover:text-neutral-900 transition-colors">Experience</a></li>
-        <li><a href="#skills" class="text-sm font-medium text-neutral-500 hover:text-neutral-900 transition-colors">Skills</a></li>
-        <li><a href="#education" class="text-sm font-medium text-neutral-500 hover:text-neutral-900 transition-colors">Education</a></li>
-        <li><a href="#certifications" class="text-sm font-medium text-neutral-500 hover:text-neutral-900 transition-colors">Certifications</a></li>
-        <li><a href="#contact" class="text-sm font-medium text-neutral-500 hover:text-neutral-900 transition-colors">Contact</a></li>
+        <li><a href="#about" class="text-sm font-medium text-[#64748b] hover:text-brand-500 transition-colors">About</a></li>
+        <li><a href="#experience" class="text-sm font-medium text-[#64748b] hover:text-brand-500 transition-colors">Experience</a></li>
+        <li><a href="#skills" class="text-sm font-medium text-[#64748b] hover:text-brand-500 transition-colors">Skills</a></li>
+        <li><a href="#education" class="text-sm font-medium text-[#64748b] hover:text-brand-500 transition-colors">Education</a></li>
+        <li><a href="#certifications" class="text-sm font-medium text-[#64748b] hover:text-brand-500 transition-colors">Certifications</a></li>
+        <li><a href="#contact" class="text-sm font-medium text-[#64748b] hover:text-brand-500 transition-colors">Contact</a></li>
       </ul>
     </div>
   </nav>
@@ -57,62 +71,62 @@
   <section id="hero" class="min-h-screen flex flex-col justify-center items-center pt-24 pb-16 px-6 relative">
     <div class="max-w-5xl w-full flex flex-col-reverse md:flex-row items-center gap-12">
       <div class="flex-1 text-center md:text-left">
-        <p class="text-sm font-medium text-neutral-900 uppercase tracking-widest mb-2">Hello, I'm</p>
-        <h1 class="text-4xl md:text-6xl font-bold text-neutral-900 leading-tight tracking-tight mb-3">Giovanni Bagolin</h1>
-        <h2 class="text-lg md:text-xl font-medium text-neutral-500 mb-6">Senior AI Engineer & Platform Engineer</h2>
-        <p class="text-base text-neutral-500 max-w-xl mb-8 leading-relaxed md:mx-0 mx-auto">
+        <p class="text-sm font-medium text-brand-500 uppercase tracking-widest mb-2">Hello, I'm</p>
+        <h1 class="text-4xl md:text-6xl font-bold font-display text-[#0f172a] leading-tight tracking-tight mb-3">Giovanni Bagolin</h1>
+        <h2 class="text-lg md:text-xl font-medium text-[#64748b] mb-6">Senior AI Engineer & Platform Engineer</h2>
+        <p class="text-base text-[#64748b] max-w-xl mb-8 leading-relaxed md:mx-0 mx-auto">
           Building AI applications and Agent Factories across multiple frameworks and languages.
           Deploying, monitoring, and scaling production AI workloads with deep Cloud Infrastructure expertise.
         </p>
         <div class="flex gap-4 justify-center md:justify-start">
-          <a href="#contact" class="px-7 py-3.5 bg-neutral-900 text-white text-sm font-semibold rounded-lg hover:bg-neutral-700 transition-colors">Get in Touch</a>
-          <a href="#experience" class="px-7 py-3.5 border border-neutral-300 text-neutral-900 text-sm font-semibold rounded-lg hover:bg-neutral-50 transition-colors">View My Work</a>
+          <a href="#contact" class="px-7 py-3.5 bg-brand-500 text-white text-sm font-semibold rounded-lg hover:bg-brand-600 transition-colors">Get in Touch</a>
+          <a href="#experience" class="px-7 py-3.5 border border-[#d0d5e0] text-[#0f172a] text-sm font-semibold rounded-lg hover:bg-brand-50 hover:border-brand-500 transition-colors">View My Work</a>
         </div>
       </div>
       <div class="shrink-0">
-        <div class="w-52 h-52 md:w-72 md:h-72 rounded-full border-[3px] border-neutral-900 flex items-center justify-center">
-          <span class="text-4xl md:text-6xl font-bold text-neutral-900">GB</span>
+        <div class="w-52 h-52 md:w-72 md:h-72 rounded-full border-[3px] border-brand-500 flex items-center justify-center bg-white shadow-lg shadow-brand-500/10">
+          <span class="text-4xl md:text-6xl font-bold font-display text-brand-500">GB</span>
         </div>
       </div>
     </div>
     <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
-      <div class="w-5 h-5 border-r-2 border-b-2 border-neutral-400 rotate-45"></div>
+      <div class="w-5 h-5 border-r-2 border-b-2 border-[#94a3b8] rotate-45"></div>
     </div>
   </section>
 
   <!-- About -->
   <section id="about" class="py-24 px-6">
     <div class="max-w-5xl mx-auto">
-      <h2 class="text-3xl font-bold text-neutral-900 mb-1 tracking-tight">About Me</h2>
-      <div class="w-12 h-0.5 bg-neutral-900 mb-12"></div>
+      <h2 class="text-3xl font-bold text-[#0f172a] font-display mb-1 tracking-tight">About Me</h2>
+      <div class="w-12 h-1 bg-gradient-to-r from-brand-500 to-blue-400 rounded-full mb-12"></div>
       <div class="grid md:grid-cols-2 gap-12">
         <div class="space-y-4">
-          <p class="text-neutral-500 leading-relaxed">
+          <p class="text-[#64748b] leading-relaxed">
             I'm a Senior AI Engineer based in Munich, Germany, with a strong background in building intelligent
             systems that scale. My expertise spans from designing multi-agent AI architectures to deploying
             robust cloud infrastructure on AWS and Azure.
           </p>
-          <p class="text-neutral-500 leading-relaxed">
+          <p class="text-[#64748b] leading-relaxed">
             With a Master's degree in Computer Engineering for Robotics and Smart Industries (graduated Summa cum Laude),
             I bring a solid foundation in AI, automation, and modern software engineering to every project.
           </p>
         </div>
         <div class="grid grid-cols-2 gap-4">
-          <div class="border border-neutral-200 rounded-xl p-6 text-center hover:border-neutral-900 hover:shadow-sm transition-all">
-            <span class="block text-3xl font-bold text-neutral-900 mb-1">3+</span>
-            <span class="text-xs text-neutral-500 font-medium">Years in AI Engineering</span>
+          <div class="border border-[#e8ecf2] rounded-2xl p-6 text-center hover:border-blue-300 hover:shadow-md hover:shadow-brand-500/5 transition-all bg-white">
+            <span class="block text-3xl font-bold text-brand-500 mb-1">3+</span>
+            <span class="text-xs text-[#64748b] font-medium">Years in AI Engineering</span>
           </div>
-          <div class="border border-neutral-200 rounded-xl p-6 text-center hover:border-neutral-900 hover:shadow-sm transition-all">
-            <span class="block text-3xl font-bold text-neutral-900 mb-1">4+</span>
-            <span class="text-xs text-neutral-500 font-medium">Years in Software</span>
+          <div class="border border-[#e8ecf2] rounded-2xl p-6 text-center hover:border-blue-300 hover:shadow-md hover:shadow-brand-500/5 transition-all bg-white">
+            <span class="block text-3xl font-bold text-brand-500 mb-1">4+</span>
+            <span class="text-xs text-[#64748b] font-medium">Years in Software</span>
           </div>
-          <div class="border border-neutral-200 rounded-xl p-6 text-center hover:border-neutral-900 hover:shadow-sm transition-all">
-            <span class="block text-3xl font-bold text-neutral-900 mb-1">3</span>
-            <span class="text-xs text-neutral-500 font-medium">AWS & MongoDB Certs</span>
+          <div class="border border-[#e8ecf2] rounded-2xl p-6 text-center hover:border-blue-300 hover:shadow-md hover:shadow-brand-500/5 transition-all bg-white">
+            <span class="block text-3xl font-bold text-brand-500 mb-1">3</span>
+            <span class="text-xs text-[#64748b] font-medium">AWS & MongoDB Certs</span>
           </div>
-          <div class="border border-neutral-200 rounded-xl p-6 text-center hover:border-neutral-900 hover:shadow-sm transition-all">
-            <span class="block text-3xl font-bold text-neutral-900 mb-1">3</span>
-            <span class="text-xs text-neutral-500 font-medium">Languages Spoken</span>
+          <div class="border border-[#e8ecf2] rounded-2xl p-6 text-center hover:border-blue-300 hover:shadow-md hover:shadow-brand-500/5 transition-all bg-white">
+            <span class="block text-3xl font-bold text-brand-500 mb-1">3</span>
+            <span class="text-xs text-[#64748b] font-medium">Languages Spoken</span>
           </div>
         </div>
       </div>
@@ -120,44 +134,44 @@
   </section>
 
   <!-- Experience -->
-  <section id="experience" class="py-24 px-6 bg-neutral-50">
+  <section id="experience" class="py-24 px-6 bg-[#f1f5f9]">
     <div class="max-w-5xl mx-auto">
-      <h2 class="text-3xl font-bold text-neutral-900 mb-1 tracking-tight">Professional Experience</h2>
-      <div class="w-12 h-0.5 bg-neutral-900 mb-12"></div>
-      <div class="relative pl-8 border-l-2 border-neutral-200 space-y-12">
+      <h2 class="text-3xl font-bold text-[#0f172a] font-display mb-1 tracking-tight">Professional Experience</h2>
+      <div class="w-12 h-1 bg-gradient-to-r from-brand-500 to-blue-400 rounded-full mb-12"></div>
+      <div class="relative pl-8 border-l-2 border-brand-500/30 space-y-12">
         <!-- Role 1 -->
         <div class="relative">
-          <div class="absolute -left-[25px] top-1.5 w-4 h-4 rounded-full bg-white border-[3px] border-neutral-900"></div>
-          <div class="border border-neutral-200 rounded-xl p-8 bg-white hover:shadow-sm transition-shadow">
+          <div class="absolute -left-[25px] top-1.5 w-4 h-4 rounded-full bg-white border-[3px] border-brand-500 shadow-sm shadow-brand-500/20"></div>
+          <div class="border border-[#e8ecf2] rounded-2xl p-8 bg-white hover:shadow-md hover:shadow-brand-500/5 hover:border-blue-300 transition-all">
             <div class="flex flex-col md:flex-row md:justify-between md:items-start gap-2 mb-5">
               <div>
-                <h3 class="text-lg font-semibold text-neutral-900">Senior AI Engineer & Platform Engineer</h3>
-                <p class="text-sm font-medium text-neutral-500 mt-1">Riverland Reply GmbH</p>
+                <h3 class="text-lg font-semibold text-[#0f172a] font-display">Senior AI Engineer & Platform Engineer</h3>
+                <p class="text-sm font-medium text-[#64748b] mt-1">Riverland Reply GmbH</p>
               </div>
               <div class="md:text-right shrink-0">
-                <span class="block text-sm font-semibold text-neutral-900">June 2023 &ndash; Present</span>
-                <span class="block text-xs text-neutral-400 mt-0.5">Munich, Germany</span>
+                <span class="block text-sm font-semibold text-brand-500">June 2023 &ndash; Present</span>
+                <span class="block text-xs text-[#94a3b8] mt-0.5">Munich, Germany</span>
               </div>
             </div>
             <ul class="space-y-3">
-              <li class="flex gap-3 text-sm text-neutral-500 leading-relaxed">
-                <span class="mt-2 w-1.5 h-1.5 rounded-full bg-neutral-900 shrink-0"></span>
+              <li class="flex gap-3 text-sm text-[#64748b] leading-relaxed">
+                <span class="mt-2 w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0"></span>
                 Led a team of AI engineers to design and build an Agent Factory architecture, structured across four core planes: Data, Agent, Control, and Monitoring, incorporating policy management, guardrails, data connectors, an AI gateway, and an agent registry.
               </li>
-              <li class="flex gap-3 text-sm text-neutral-500 leading-relaxed">
-                <span class="mt-2 w-1.5 h-1.5 rounded-full bg-neutral-900 shrink-0"></span>
+              <li class="flex gap-3 text-sm text-[#64748b] leading-relaxed">
+                <span class="mt-2 w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0"></span>
                 Led AI and Infrastructure Engineers to create a multi-Agent AI Application to improve Agile process productivity.
               </li>
-              <li class="flex gap-3 text-sm text-neutral-500 leading-relaxed">
-                <span class="mt-2 w-1.5 h-1.5 rounded-full bg-neutral-900 shrink-0"></span>
+              <li class="flex gap-3 text-sm text-[#64748b] leading-relaxed">
+                <span class="mt-2 w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0"></span>
                 Contributed to scalable Cloud Architecture (serverless and Kubernetes-based) on AWS and Azure for automotive, high-tech, and finance clients, supporting millions of users.
               </li>
-              <li class="flex gap-3 text-sm text-neutral-500 leading-relaxed">
-                <span class="mt-2 w-1.5 h-1.5 rounded-full bg-neutral-900 shrink-0"></span>
+              <li class="flex gap-3 text-sm text-[#64748b] leading-relaxed">
+                <span class="mt-2 w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0"></span>
                 Established standardized cloud, IaC, CI/CD, and observability practices (Terraform, GitHub Actions, ArgoCD, Grafana stack), improving deployment reliability and operational efficiency.
               </li>
-              <li class="flex gap-3 text-sm text-neutral-500 leading-relaxed">
-                <span class="mt-2 w-1.5 h-1.5 rounded-full bg-neutral-900 shrink-0"></span>
+              <li class="flex gap-3 text-sm text-[#64748b] leading-relaxed">
+                <span class="mt-2 w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0"></span>
                 Developed business-critical platforms from greenfield: high-volume communication systems and enterprise AI platforms, ensuring security, compliance, and scalability.
               </li>
             </ul>
@@ -165,21 +179,21 @@
         </div>
         <!-- Role 2 -->
         <div class="relative">
-          <div class="absolute -left-[25px] top-1.5 w-4 h-4 rounded-full bg-white border-[3px] border-neutral-900"></div>
-          <div class="border border-neutral-200 rounded-xl p-8 bg-white hover:shadow-sm transition-shadow">
+          <div class="absolute -left-[25px] top-1.5 w-4 h-4 rounded-full bg-white border-[3px] border-brand-500 shadow-sm shadow-brand-500/20"></div>
+          <div class="border border-[#e8ecf2] rounded-2xl p-8 bg-white hover:shadow-md hover:shadow-brand-500/5 hover:border-blue-300 transition-all">
             <div class="flex flex-col md:flex-row md:justify-between md:items-start gap-2 mb-5">
               <div>
-                <h3 class="text-lg font-semibold text-neutral-900">Software Engineer</h3>
-                <p class="text-sm font-medium text-neutral-500 mt-1">Technology Reply</p>
+                <h3 class="text-lg font-semibold text-[#0f172a] font-display">Software Engineer</h3>
+                <p class="text-sm font-medium text-[#64748b] mt-1">Technology Reply</p>
               </div>
               <div class="md:text-right shrink-0">
-                <span class="block text-sm font-semibold text-neutral-900">November 2021 &ndash; May 2023</span>
-                <span class="block text-xs text-neutral-400 mt-0.5">Verona, Italy</span>
+                <span class="block text-sm font-semibold text-brand-500">November 2021 &ndash; May 2023</span>
+                <span class="block text-xs text-[#94a3b8] mt-0.5">Verona, Italy</span>
               </div>
             </div>
             <ul class="space-y-3">
-              <li class="flex gap-3 text-sm text-neutral-500 leading-relaxed">
-                <span class="mt-2 w-1.5 h-1.5 rounded-full bg-neutral-900 shrink-0"></span>
+              <li class="flex gap-3 text-sm text-[#64748b] leading-relaxed">
+                <span class="mt-2 w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0"></span>
                 Led a team of three Software Engineers to migrate a legacy home banking application to a modern microservice architecture using Java 17, Spring Boot, and Angular.
               </li>
             </ul>
@@ -192,81 +206,81 @@
   <!-- Skills -->
   <section id="skills" class="py-24 px-6">
     <div class="max-w-5xl mx-auto">
-      <h2 class="text-3xl font-bold text-neutral-900 mb-1 tracking-tight">Skills & Technologies</h2>
-      <div class="w-12 h-0.5 bg-neutral-900 mb-12"></div>
+      <h2 class="text-3xl font-bold text-[#0f172a] font-display mb-1 tracking-tight">Skills & Technologies</h2>
+      <div class="w-12 h-1 bg-gradient-to-r from-brand-500 to-blue-400 rounded-full mb-12"></div>
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        <div class="border border-neutral-200 rounded-xl p-7 hover:border-neutral-900 hover:shadow-sm transition-all">
-          <div class="w-10 h-10 text-neutral-900 mb-4">
+        <div class="border border-[#e8ecf2] rounded-2xl p-7 hover:border-blue-300 hover:shadow-md hover:shadow-brand-500/5 transition-all bg-white">
+          <div class="w-10 h-10 text-brand-500 mb-4">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           </div>
-          <h3 class="text-base font-semibold text-neutral-900 mb-3">AI Development</h3>
+          <h3 class="text-base font-semibold text-[#0f172a] font-display mb-3">AI Development</h3>
           <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1 bg-neutral-100 text-neutral-700 rounded-full text-xs font-medium">LangGraph</span>
-            <span class="px-3 py-1 bg-neutral-100 text-neutral-700 rounded-full text-xs font-medium">LlamaIndex</span>
-            <span class="px-3 py-1 bg-neutral-100 text-neutral-700 rounded-full text-xs font-medium">ChromaDB</span>
-            <span class="px-3 py-1 bg-neutral-100 text-neutral-700 rounded-full text-xs font-medium">AWS Bedrock</span>
-            <span class="px-3 py-1 bg-neutral-100 text-neutral-700 rounded-full text-xs font-medium">AWS Agent Core</span>
+            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">LangGraph</span>
+            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">LlamaIndex</span>
+            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">ChromaDB</span>
+            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">AWS Bedrock</span>
+            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">AWS Agent Core</span>
           </div>
         </div>
-        <div class="border border-neutral-200 rounded-xl p-7 hover:border-neutral-900 hover:shadow-sm transition-all">
-          <div class="w-10 h-10 text-neutral-900 mb-4">
+        <div class="border border-[#e8ecf2] rounded-2xl p-7 hover:border-blue-300 hover:shadow-md hover:shadow-brand-500/5 transition-all bg-white">
+          <div class="w-10 h-10 text-brand-500 mb-4">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
           </div>
-          <h3 class="text-base font-semibold text-neutral-900 mb-3">Cloud Platforms</h3>
+          <h3 class="text-base font-semibold text-[#0f172a] font-display mb-3">Cloud Platforms</h3>
           <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1 bg-neutral-100 text-neutral-700 rounded-full text-xs font-medium">AWS</span>
-            <span class="px-3 py-1 bg-neutral-100 text-neutral-700 rounded-full text-xs font-medium">Azure</span>
-            <span class="px-3 py-1 bg-neutral-100 text-neutral-700 rounded-full text-xs font-medium">Terraform</span>
-            <span class="px-3 py-1 bg-neutral-100 text-neutral-700 rounded-full text-xs font-medium">OpenTofu</span>
-            <span class="px-3 py-1 bg-neutral-100 text-neutral-700 rounded-full text-xs font-medium">Spacelift</span>
+            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">AWS</span>
+            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">Azure</span>
+            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">Terraform</span>
+            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">OpenTofu</span>
+            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">Spacelift</span>
           </div>
         </div>
-        <div class="border border-neutral-200 rounded-xl p-7 hover:border-neutral-900 hover:shadow-sm transition-all">
-          <div class="w-10 h-10 text-neutral-900 mb-4">
+        <div class="border border-[#e8ecf2] rounded-2xl p-7 hover:border-blue-300 hover:shadow-md hover:shadow-brand-500/5 transition-all bg-white">
+          <div class="w-10 h-10 text-brand-500 mb-4">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
           </div>
-          <h3 class="text-base font-semibold text-neutral-900 mb-3">Programming</h3>
+          <h3 class="text-base font-semibold text-[#0f172a] font-display mb-3">Programming</h3>
           <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1 bg-neutral-100 text-neutral-700 rounded-full text-xs font-medium">Python</span>
-            <span class="px-3 py-1 bg-neutral-100 text-neutral-700 rounded-full text-xs font-medium">Java</span>
-            <span class="px-3 py-1 bg-neutral-100 text-neutral-700 rounded-full text-xs font-medium">TypeScript</span>
-            <span class="px-3 py-1 bg-neutral-100 text-neutral-700 rounded-full text-xs font-medium">Bash</span>
+            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">Python</span>
+            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">Java</span>
+            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">TypeScript</span>
+            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">Bash</span>
           </div>
         </div>
-        <div class="border border-neutral-200 rounded-xl p-7 hover:border-neutral-900 hover:shadow-sm transition-all">
-          <div class="w-10 h-10 text-neutral-900 mb-4">
+        <div class="border border-[#e8ecf2] rounded-2xl p-7 hover:border-blue-300 hover:shadow-md hover:shadow-brand-500/5 transition-all bg-white">
+          <div class="w-10 h-10 text-brand-500 mb-4">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
           </div>
-          <h3 class="text-base font-semibold text-neutral-900 mb-3">Frameworks</h3>
+          <h3 class="text-base font-semibold text-[#0f172a] font-display mb-3">Frameworks</h3>
           <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1 bg-neutral-100 text-neutral-700 rounded-full text-xs font-medium">Spring Boot</span>
-            <span class="px-3 py-1 bg-neutral-100 text-neutral-700 rounded-full text-xs font-medium">Angular</span>
-            <span class="px-3 py-1 bg-neutral-100 text-neutral-700 rounded-full text-xs font-medium">FastAPI</span>
+            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">Spring Boot</span>
+            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">Angular</span>
+            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">FastAPI</span>
           </div>
         </div>
-        <div class="border border-neutral-200 rounded-xl p-7 hover:border-neutral-900 hover:shadow-sm transition-all">
-          <div class="w-10 h-10 text-neutral-900 mb-4">
+        <div class="border border-[#e8ecf2] rounded-2xl p-7 hover:border-blue-300 hover:shadow-md hover:shadow-brand-500/5 transition-all bg-white">
+          <div class="w-10 h-10 text-brand-500 mb-4">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           </div>
-          <h3 class="text-base font-semibold text-neutral-900 mb-3">DevOps & Infrastructure</h3>
+          <h3 class="text-base font-semibold text-[#0f172a] font-display mb-3">DevOps & Infrastructure</h3>
           <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1 bg-neutral-100 text-neutral-700 rounded-full text-xs font-medium">Docker</span>
-            <span class="px-3 py-1 bg-neutral-100 text-neutral-700 rounded-full text-xs font-medium">Kubernetes</span>
-            <span class="px-3 py-1 bg-neutral-100 text-neutral-700 rounded-full text-xs font-medium">GitHub Actions</span>
-            <span class="px-3 py-1 bg-neutral-100 text-neutral-700 rounded-full text-xs font-medium">ArgoCD</span>
-            <span class="px-3 py-1 bg-neutral-100 text-neutral-700 rounded-full text-xs font-medium">Prometheus</span>
-            <span class="px-3 py-1 bg-neutral-100 text-neutral-700 rounded-full text-xs font-medium">Grafana</span>
+            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">Docker</span>
+            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">Kubernetes</span>
+            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">GitHub Actions</span>
+            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">ArgoCD</span>
+            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">Prometheus</span>
+            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">Grafana</span>
           </div>
         </div>
-        <div class="border border-neutral-200 rounded-xl p-7 hover:border-neutral-900 hover:shadow-sm transition-all">
-          <div class="w-10 h-10 text-neutral-900 mb-4">
+        <div class="border border-[#e8ecf2] rounded-2xl p-7 hover:border-blue-300 hover:shadow-md hover:shadow-brand-500/5 transition-all bg-white">
+          <div class="w-10 h-10 text-brand-500 mb-4">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
           </div>
-          <h3 class="text-base font-semibold text-neutral-900 mb-3">Databases</h3>
+          <h3 class="text-base font-semibold text-[#0f172a] font-display mb-3">Databases</h3>
           <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1 bg-neutral-100 text-neutral-700 rounded-full text-xs font-medium">PostgreSQL</span>
-            <span class="px-3 py-1 bg-neutral-100 text-neutral-700 rounded-full text-xs font-medium">MongoDB</span>
-            <span class="px-3 py-1 bg-neutral-100 text-neutral-700 rounded-full text-xs font-medium">Redis</span>
+            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">PostgreSQL</span>
+            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">MongoDB</span>
+            <span class="px-3 py-1 bg-brand-50 text-brand-500 rounded-full text-xs font-medium">Redis</span>
           </div>
         </div>
       </div>
@@ -274,23 +288,23 @@
   </section>
 
   <!-- Education -->
-  <section id="education" class="py-24 px-6 bg-neutral-50">
+  <section id="education" class="py-24 px-6 bg-[#f1f5f9]">
     <div class="max-w-5xl mx-auto">
-      <h2 class="text-3xl font-bold text-neutral-900 mb-1 tracking-tight">Education</h2>
-      <div class="w-12 h-0.5 bg-neutral-900 mb-12"></div>
-      <div class="flex flex-col md:flex-row gap-8 border border-neutral-200 rounded-xl p-10 bg-white">
-        <div class="w-14 h-14 text-neutral-900 shrink-0">
+      <h2 class="text-3xl font-bold text-[#0f172a] font-display mb-1 tracking-tight">Education</h2>
+      <div class="w-12 h-1 bg-gradient-to-r from-brand-500 to-blue-400 rounded-full mb-12"></div>
+      <div class="flex flex-col md:flex-row gap-8 border border-[#e8ecf2] rounded-2xl p-10 bg-white">
+        <div class="w-14 h-14 text-brand-500 shrink-0">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.1 2.7 2 6 2s6-.9 6-2v-5"/></svg>
         </div>
         <div>
-          <h3 class="text-lg font-semibold text-neutral-900 mb-1">Master in Computer Engineering for Robotics and Smart Industries</h3>
-          <p class="text-sm font-medium text-neutral-500 mb-2">University of Verona</p>
-          <p class="flex gap-6 text-sm text-neutral-400 mb-3">
+          <h3 class="text-lg font-semibold text-[#0f172a] font-display mb-1">Master in Computer Engineering for Robotics and Smart Industries</h3>
+          <p class="text-sm font-medium text-[#64748b] mb-2">University of Verona</p>
+          <p class="flex gap-6 text-sm text-[#94a3b8] mb-3">
             <span>Verona, Italy</span>
             <span>October 2021</span>
           </p>
-          <span class="inline-block bg-neutral-900 text-white text-xs font-semibold px-3.5 py-1 rounded-full mb-2">110/110 Summa cum Laude</span>
-          <p class="text-sm text-neutral-500">Specialization in Artificial Intelligence and Automation</p>
+          <span class="inline-block bg-brand-500 text-white text-xs font-semibold px-3.5 py-1 rounded-full mb-2">110/110 Summa cum Laude</span>
+          <p class="text-sm text-[#64748b]">Specialization in Artificial Intelligence and Automation</p>
         </div>
       </div>
     </div>
@@ -299,61 +313,61 @@
   <!-- Certifications -->
   <section id="certifications" class="py-24 px-6">
     <div class="max-w-5xl mx-auto">
-      <h2 class="text-3xl font-bold text-neutral-900 mb-1 tracking-tight">Certifications</h2>
-      <div class="w-12 h-0.5 bg-neutral-900 mb-12"></div>
+      <h2 class="text-3xl font-bold text-[#0f172a] font-display mb-1 tracking-tight">Certifications</h2>
+      <div class="w-12 h-1 bg-gradient-to-r from-brand-500 to-blue-400 rounded-full mb-12"></div>
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
-        <div class="border border-neutral-200 rounded-xl p-7 text-center hover:border-neutral-900 hover:shadow-sm transition-all">
-          <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-neutral-900 text-white font-bold text-sm mb-4">AWS</div>
-          <h3 class="text-sm font-semibold text-neutral-900 mb-1">Solutions Architect</h3>
-          <p class="text-xs text-neutral-400">Associate</p>
+        <div class="border border-[#e8ecf2] rounded-2xl p-7 text-center hover:border-blue-300 hover:shadow-md hover:shadow-brand-500/5 transition-all bg-white">
+          <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-brand-500 text-white font-bold text-sm mb-4">AWS</div>
+          <h3 class="text-sm font-semibold text-[#0f172a] mb-1">Solutions Architect</h3>
+          <p class="text-xs text-[#94a3b8]">Associate</p>
         </div>
-        <div class="border border-neutral-200 rounded-xl p-7 text-center hover:border-neutral-900 hover:shadow-sm transition-all">
-          <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-neutral-900 text-white font-bold text-sm mb-4">AWS</div>
-          <h3 class="text-sm font-semibold text-neutral-900 mb-1">Developer</h3>
-          <p class="text-xs text-neutral-400">Associate</p>
+        <div class="border border-[#e8ecf2] rounded-2xl p-7 text-center hover:border-blue-300 hover:shadow-md hover:shadow-brand-500/5 transition-all bg-white">
+          <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-brand-500 text-white font-bold text-sm mb-4">AWS</div>
+          <h3 class="text-sm font-semibold text-[#0f172a] mb-1">Developer</h3>
+          <p class="text-xs text-[#94a3b8]">Associate</p>
         </div>
-        <div class="border border-neutral-200 rounded-xl p-7 text-center hover:border-neutral-900 hover:shadow-sm transition-all">
-          <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-neutral-900 text-white font-bold text-sm mb-4">MDB</div>
-          <h3 class="text-sm font-semibold text-neutral-900 mb-1">MongoDB</h3>
-          <p class="text-xs text-neutral-400">Solution Architect</p>
+        <div class="border border-[#e8ecf2] rounded-2xl p-7 text-center hover:border-blue-300 hover:shadow-md hover:shadow-brand-500/5 transition-all bg-white">
+          <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-brand-500 text-white font-bold text-sm mb-4">MDB</div>
+          <h3 class="text-sm font-semibold text-[#0f172a] mb-1">MongoDB</h3>
+          <p class="text-xs text-[#94a3b8]">Solution Architect</p>
         </div>
-        <div class="border border-neutral-200 rounded-xl p-7 text-center hover:border-neutral-900 hover:shadow-sm transition-all">
-          <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-neutral-500 text-white font-bold text-sm mb-4">CKA</div>
-          <h3 class="text-sm font-semibold text-neutral-900 mb-1">Kubernetes Administrator</h3>
-          <p class="text-xs text-neutral-400">In Progress</p>
+        <div class="border border-[#e8ecf2] rounded-2xl p-7 text-center hover:border-blue-300 hover:shadow-md hover:shadow-brand-500/5 transition-all bg-white">
+          <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-[#94a3b8] text-white font-bold text-sm mb-4">CKA</div>
+          <h3 class="text-sm font-semibold text-[#0f172a] mb-1">Kubernetes Administrator</h3>
+          <p class="text-xs text-[#94a3b8]">In Progress</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Languages -->
-  <section id="languages" class="py-24 px-6 bg-neutral-50">
+  <section id="languages" class="py-24 px-6 bg-[#f1f5f9]">
     <div class="max-w-5xl mx-auto">
-      <h2 class="text-3xl font-bold text-neutral-900 mb-1 tracking-tight">Languages</h2>
-      <div class="w-12 h-0.5 bg-neutral-900 mb-12"></div>
+      <h2 class="text-3xl font-bold text-[#0f172a] font-display mb-1 tracking-tight">Languages</h2>
+      <div class="w-12 h-1 bg-gradient-to-r from-brand-500 to-blue-400 rounded-full mb-12"></div>
       <div class="grid sm:grid-cols-3 gap-6">
-        <div class="border border-neutral-200 rounded-xl p-7 text-center bg-white hover:border-neutral-900 transition-all">
-          <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-neutral-100 text-neutral-900 font-bold text-sm mb-3">IT</span>
-          <h3 class="text-base font-semibold text-neutral-900 mb-1">Italian</h3>
-          <p class="text-xs text-neutral-400 mb-4">Native Speaker</p>
-          <div class="w-full h-1.5 bg-neutral-200 rounded-full overflow-hidden">
-            <div class="h-full bg-neutral-900 rounded-full" style="width: 100%"></div>
+        <div class="border border-[#e8ecf2] rounded-2xl p-7 text-center bg-white hover:border-blue-300 hover:shadow-md hover:shadow-brand-500/5 transition-all">
+          <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-brand-50 text-brand-500 font-bold text-sm mb-3">IT</span>
+          <h3 class="text-base font-semibold text-[#0f172a] mb-1">Italian</h3>
+          <p class="text-xs text-[#94a3b8] mb-4">Native Speaker</p>
+          <div class="w-full h-1.5 bg-[#e8ecf2] rounded-full overflow-hidden">
+            <div class="h-full bg-brand-500 rounded-full" style="width: 100%"></div>
           </div>
         </div>
-        <div class="border border-neutral-200 rounded-xl p-7 text-center bg-white hover:border-neutral-900 transition-all">
-          <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-neutral-100 text-neutral-900 font-bold text-sm mb-3">EN</span>
-          <h3 class="text-base font-semibold text-neutral-900 mb-1">English</h3>
-          <p class="text-xs text-neutral-400 mb-4">C1 - Advanced</p>
-          <div class="w-full h-1.5 bg-neutral-200 rounded-full overflow-hidden">
-            <div class="h-full bg-neutral-900 rounded-full" style="width: 85%"></div>
+        <div class="border border-[#e8ecf2] rounded-2xl p-7 text-center bg-white hover:border-blue-300 hover:shadow-md hover:shadow-brand-500/5 transition-all">
+          <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-brand-50 text-brand-500 font-bold text-sm mb-3">EN</span>
+          <h3 class="text-base font-semibold text-[#0f172a] mb-1">English</h3>
+          <p class="text-xs text-[#94a3b8] mb-4">C1 - Advanced</p>
+          <div class="w-full h-1.5 bg-[#e8ecf2] rounded-full overflow-hidden">
+            <div class="h-full bg-brand-500 rounded-full" style="width: 85%"></div>
           </div>
         </div>
-        <div class="border border-neutral-200 rounded-xl p-7 text-center bg-white hover:border-neutral-900 transition-all">
-          <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-neutral-100 text-neutral-900 font-bold text-sm mb-3">DE</span>
-          <h3 class="text-base font-semibold text-neutral-900 mb-1">German</h3>
-          <p class="text-xs text-neutral-400 mb-4">B2 - Upper Intermediate</p>
-          <div class="w-full h-1.5 bg-neutral-200 rounded-full overflow-hidden">
-            <div class="h-full bg-neutral-900 rounded-full" style="width: 70%"></div>
+        <div class="border border-[#e8ecf2] rounded-2xl p-7 text-center bg-white hover:border-blue-300 hover:shadow-md hover:shadow-brand-500/5 transition-all">
+          <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-brand-50 text-brand-500 font-bold text-sm mb-3">DE</span>
+          <h3 class="text-base font-semibold text-[#0f172a] mb-1">German</h3>
+          <p class="text-xs text-[#94a3b8] mb-4">B2 - Upper Intermediate</p>
+          <div class="w-full h-1.5 bg-[#e8ecf2] rounded-full overflow-hidden">
+            <div class="h-full bg-brand-500 rounded-full" style="width: 70%"></div>
           </div>
         </div>
       </div>
@@ -363,37 +377,37 @@
   <!-- Contact -->
   <section id="contact" class="py-24 px-6">
     <div class="max-w-5xl mx-auto">
-      <h2 class="text-3xl font-bold text-neutral-900 mb-1 tracking-tight">Get in Touch</h2>
-      <div class="w-12 h-0.5 bg-neutral-900 mb-4"></div>
-      <p class="text-neutral-500 mb-10">Interested in working together? Feel free to reach out.</p>
+      <h2 class="text-3xl font-bold text-[#0f172a] font-display mb-1 tracking-tight">Get in Touch</h2>
+      <div class="w-12 h-1 bg-gradient-to-r from-brand-500 to-blue-400 rounded-full mb-4"></div>
+      <p class="text-[#64748b] mb-10">Interested in working together? Feel free to reach out.</p>
       <div class="grid sm:grid-cols-3 gap-6">
-        <a href="mailto:giovannibagolin@outlook.it" class="block border border-neutral-200 rounded-xl p-8 text-center hover:border-neutral-900 hover:shadow-sm transition-all">
-          <div class="w-10 h-10 mx-auto mb-4 text-neutral-900">
+        <a href="mailto:giovannibagolin@outlook.it" class="block border border-[#e8ecf2] rounded-2xl p-8 text-center hover:border-blue-300 hover:shadow-md hover:shadow-brand-500/5 transition-all bg-white">
+          <div class="w-10 h-10 mx-auto mb-4 text-brand-500">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
           </div>
-          <h3 class="text-base font-semibold text-neutral-900 mb-1">Email</h3>
-          <p class="text-sm text-neutral-400">giovannibagolin@outlook.it</p>
+          <h3 class="text-base font-semibold text-[#0f172a] mb-1">Email</h3>
+          <p class="text-sm text-[#94a3b8]">giovannibagolin@outlook.it</p>
         </a>
-        <a href="https://www.linkedin.com/in/gbagolin/" target="_blank" rel="noopener" class="block border border-neutral-200 rounded-xl p-8 text-center hover:border-neutral-900 hover:shadow-sm transition-all">
-          <div class="w-10 h-10 mx-auto mb-4 text-neutral-900">
+        <a href="https://www.linkedin.com/in/gbagolin/" target="_blank" rel="noopener" class="block border border-[#e8ecf2] rounded-2xl p-8 text-center hover:border-blue-300 hover:shadow-md hover:shadow-brand-500/5 transition-all bg-white">
+          <div class="w-10 h-10 mx-auto mb-4 text-brand-500">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
           </div>
-          <h3 class="text-base font-semibold text-neutral-900 mb-1">LinkedIn</h3>
-          <p class="text-sm text-neutral-400">linkedin.com/in/gbagolin</p>
+          <h3 class="text-base font-semibold text-[#0f172a] mb-1">LinkedIn</h3>
+          <p class="text-sm text-[#94a3b8]">linkedin.com/in/gbagolin</p>
         </a>
-        <div class="border border-neutral-200 rounded-xl p-8 text-center hover:border-neutral-900 hover:shadow-sm transition-all">
-          <div class="w-10 h-10 mx-auto mb-4 text-neutral-900">
+        <div class="border border-[#e8ecf2] rounded-2xl p-8 text-center hover:border-blue-300 hover:shadow-md hover:shadow-brand-500/5 transition-all bg-white">
+          <div class="w-10 h-10 mx-auto mb-4 text-brand-500">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
           </div>
-          <h3 class="text-base font-semibold text-neutral-900 mb-1">Location</h3>
-          <p class="text-sm text-neutral-400">Munich, Germany</p>
+          <h3 class="text-base font-semibold text-[#0f172a] mb-1">Location</h3>
+          <p class="text-sm text-[#94a3b8]">Munich, Germany</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Footer -->
-  <footer class="bg-neutral-900 text-neutral-400 py-6 text-center text-sm">
+  <footer class="bg-[#0f172a] text-[#94a3b8] py-6 text-center text-sm">
     <div class="max-w-5xl mx-auto px-6">
       <p>&copy; 2026 Giovanni Bagolin. All rights reserved.</p>
     </div>
